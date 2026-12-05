@@ -16,6 +16,14 @@ The runtime replaces the Wii hardware and system software. It does the graphics,
 
 Our goal is a base that people can change completely, from the renderer to the game content.
 
+## Requirements
+
+- Your own disc image of the US game, ID RGQE70, revision 1. The installer reads ISO and WBFS.
+- Windows 10 (version 1803 or later) or Linux. On Linux you also need Python 3, gcc and g++.
+- About 4 GB of free disk space.
+- An internet connection during the install. On Windows, the installer downloads Python and a C compiler.
+- Optional: a key file for the Wii disc. Without one, the installer downloads wit to read the disc.
+
 ## Install
 
 1. Start `gbinstall.exe`.
@@ -23,7 +31,7 @@ Our goal is a base that people can change completely, from the renderer to the g
 3. Select an install folder.
 4. Click Install.
 
-The installer makes the program on your PC. It needs about 4 GB of free disk space.
+The installer makes the program on your PC. For the steps and the Linux commands, see `installer/README.md`.
 
 ## What the repo contains
 
