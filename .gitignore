@@ -1,0 +1,19 @@
+# Build output
+build*/
+*.o
+*.obj
+*.exe
+*.dll
+__pycache__/
+
+# Made from the user's disc: never commit
+lifter/out/
+gx/out/
+*.iso
+*.wbfs
+*.rvz
+keys.bin
+
+# Run output
+saves/
+*.log
