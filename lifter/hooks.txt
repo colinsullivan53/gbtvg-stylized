@@ -1,0 +1,4 @@
+# hooks.txt: mod hooks read by ppc2c_v2.py
+# SPDX-License-Identifier: GPL-3.0-or-later
+# replace ADDR       keep fn_ADDR weak and also emit fn_ADDR_orig, so a mod can wrap the original
+# hook ADDR NAME     call NAME(ctx, mem) before the instruction at ADDR, in every body that holds it

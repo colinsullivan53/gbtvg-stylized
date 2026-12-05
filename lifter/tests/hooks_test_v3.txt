@@ -1,0 +1,6 @@
+# hooks_test_v3.txt: hook config for tests/hook_test_v3.sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+replace 802fa418
+hook 8032316c on_case0
+hook 80323174 skip_case1
+hook 80323180 skip_blr
