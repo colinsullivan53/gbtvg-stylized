@@ -1,0 +1,8 @@
+# frontend.txt: title -> portrait -> difficulty (pointer in a 640x480 window, absolute mode)
+at 5400 press ENTER for 6
+at 5600 press ENTER for 6
+at 5800 press ENTER for 6
+at 6000 press ENTER for 6
+at 6300 mouse 190 190
+at 6400 press ENTER for 6
+at 6600 press N for 6

@@ -1,0 +1,91 @@
+# input_bindings.txt: host key or pad code -> Wii Remote + Nunchuk, read by gbwii at start (--bindings FILE to change).
+# The PC Settings screen (F10) rewrites this file when you change a key.
+# Format: KEY TARGET, or "set NAME VALUE". A key can have more than one line. "#" starts a comment.
+# Keys: A..Z 0..9 F1..F12 SPACE ENTER ESCAPE TAB BACKSPACE LSHIFT RSHIFT LCTRL RCTRL LALT RALT
+#       UP DOWN LEFT RIGHT MOUSE_LEFT MOUSE_RIGHT MOUSE_MIDDLE MOUSE_X1 MOUSE_X2 WHEEL_UP WHEEL_DOWN
+#       GRAVE MINUS EQUALS LBRACKET RBRACKET SEMICOLON APOSTROPHE COMMA PERIOD SLASH BACKSLASH CAPSLOCK
+#       INSERT DELETE HOME END PGUP PGDN KP0..KP9. F8, F9, F10 and F12 are host keys and cannot be bound.
+# Pad:  PAD_A PAD_B PAD_X PAD_Y (Xbox positions) PAD_BACK PAD_START PAD_LS PAD_RS PAD_LB PAD_RB PAD_LT PAD_RT
+#       PAD_UP PAD_DOWN PAD_LEFT PAD_RIGHT PAD_MISC1 PAD_RP1 PAD_LP1 PAD_RP2 PAD_LP2 PAD_TOUCHPAD
+#       PAD_LSTICK_UP/DOWN/LEFT/RIGHT PAD_RSTICK_UP/DOWN/LEFT/RIGHT. PAD_GUIDE opens the settings screen.
+# This file is the default bind profile. A profile NAME is input_bindings.NAME.txt in the same folder.
+# Game actions come from the game's own control table (see INPUT_RE.md, section 4).
+
+set version 2               # this file lists its pad lines; an older file gets the pad defaults
+
+# The mouse moves the IR pointer: aim, menu cursor, and camera turn at the screen edge.
+set pointer relative        # or absolute: the pointer follows the cursor
+set sensitivity 0.0025      # pointer units (-1..1 is the full screen) per mouse count, relative mode
+set walk_scale 0.5          # stick length while WALK is held
+
+MOUSE_LEFT   B              # fire weapon. Hold with the P.K.E. Meter out: goggles
+MOUSE_RIGHT  A              # second fire (Ranged Attack 2), boson dart, scan, interact, menu OK
+E            A              # interact (the usual PC key)
+ENTER        A              # menu OK, "Press A to start"
+BACKSPACE    B              # menu cancel
+ESCAPE       1              # pause menu (the game binds pause to the 1 button)
+TAB          2              # Tobin's Spirit Guide (2 button), the journal key
+T            2
+N            PLUS           # next pane, skip cinematic
+M            MINUS          # previous pane
+
+W            STICK_UP       # Nunchuk stick: move
+S            STICK_DOWN
+A            STICK_LEFT
+D            STICK_RIGHT
+LCTRL        WALK           # half stick while held. Alt is left for Alt+Enter
+
+SPACE        C              # camera lock. C + a direction: dodge
+C            C
+LSHIFT       Z              # deploy trap (raw Z)
+Z            Z
+F            TRAP_THROW     # hold: Z + Nunchuk tilt to 60 degrees. Release: throw
+R            NUNCHUK_SHAKE  # capture stream, slam while the beam is blue
+X            NUNCHUK_SHAKE
+MOUSE_MIDDLE SLAM_STICK     # whip the Wii Remote toward the mouse motion
+I            SLAM_UP        # whip the Wii Remote in one direction
+K            SLAM_DOWN
+J            SLAM_LEFT
+L            SLAM_RIGHT
+G            REMOTE_SHAKE
+V            POINTER_CENTER
+
+Q            WEAPON_PREV    # D-pad weapon cycle: Blast Stream, Slime Blower, Stasis, P.K.E. Meter
+WHEEL_UP     WEAPON_NEXT
+WHEEL_DOWN   WEAPON_PREV
+1            DPAD_DOWN      # Blast Stream
+2            DPAD_LEFT      # Slime Blower
+3            DPAD_RIGHT     # Stasis Stream / Shock Blast
+4            DPAD_UP        # P.K.E. Meter
+UP           DPAD_UP
+DOWN         DPAD_DOWN
+LEFT         DPAD_LEFT
+RIGHT        DPAD_RIGHT
+
+# HOME is not bound: the Home Button Menu is a stub in this runtime.
+
+# Gamepad (twin stick). Move and look are analog.
+PAD_LSTICK_UP    STICK_UP
+PAD_LSTICK_DOWN  STICK_DOWN
+PAD_LSTICK_LEFT  STICK_LEFT
+PAD_LSTICK_RIGHT STICK_RIGHT
+PAD_RSTICK_UP    CAMERA_UP  # PC camera turn; with a free pointer (menus, Wii camera) it moves the pointer
+PAD_RSTICK_DOWN  CAMERA_DOWN
+PAD_RSTICK_LEFT  CAMERA_LEFT
+PAD_RSTICK_RIGHT CAMERA_RIGHT
+PAD_RT           B          # fire
+PAD_B            B          # menu back. In play it also fires, as B does on the Wii Remote
+PAD_A            A          # interact, menu OK
+PAD_LT           A          # second fire, boson dart, scan
+PAD_START        1          # pause menu
+PAD_BACK         2          # Tobin's Spirit Guide
+PAD_RS           PLUS       # next pane, skip cinematic
+PAD_LS           C          # camera lock. C + a direction: dodge
+PAD_LB           Z          # deploy trap
+PAD_Y            TRAP_THROW
+PAD_X            NUNCHUK_SHAKE  # capture stream, slam while the beam is blue
+PAD_RB           WEAPON_NEXT
+PAD_DOWN         DPAD_DOWN  # Blast Stream
+PAD_LEFT         DPAD_LEFT  # Slime Blower
+PAD_RIGHT        DPAD_RIGHT # Stasis Stream / Shock Blast
+PAD_UP           DPAD_UP    # P.K.E. Meter

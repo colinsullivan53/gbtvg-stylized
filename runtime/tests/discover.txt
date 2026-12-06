@@ -1,0 +1,9 @@
+# discover.txt: find when the game takes input after the logo videos
+at 600 press ENTER for 6
+at 3000 press ENTER for 6
+at 7000 dump
+at 7000 press ENTER for 6
+at 7300 press ENTER for 6
+at 7600 press ENTER for 6
+at 7800 dump
+at 7900 press ENTER for 6

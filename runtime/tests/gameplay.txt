@@ -1,0 +1,29 @@
+# gameplay.txt: --speed 2; front end to the Firehouse, then walk, aim, fire
+at 2300 press ENTER for 6
+at 2400 press ENTER for 6
+at 2500 press ENTER for 6
+at 2600 press ENTER for 6
+at 2700 press ENTER for 6
+at 2800 press ENTER for 6
+at 2900 press ENTER for 6
+at 3000 press ENTER for 6
+# portrait screen: point at the left portrait, A, then + to advance
+at 3300 mouse 190 190
+at 3400 press ENTER for 6
+at 3600 press N for 6
+# difficulty screen: point at Rookie, A; options screen: + starts the career
+at 3900 mouse 150 170
+at 4000 press ENTER for 6
+at 4300 press N for 6
+at 4600 press N for 6
+# locker screen: point at Play Game, A
+at 4900 mouse 150 330
+at 5000 press ENTER for 6
+at 5400 press ENTER for 6
+at 5800 press ENTER for 6
+# in the Firehouse: walk forward, aim right, fire, equip P.K.E. Meter
+at 7000 press W for 240
+at 7300 mouse 560 240
+at 7400 press MOUSE_LEFT for 120
+at 7700 press 4 for 6
+at 7800 dump

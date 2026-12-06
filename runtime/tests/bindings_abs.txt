@@ -1,0 +1,56 @@
+# input_bindings.txt: host key -> Wii Remote + Nunchuk, read by gbwii at start (--bindings FILE to change).
+# Format: KEY TARGET, or "set NAME VALUE". A key can have more than one line. "#" starts a comment.
+# Keys: A..Z 0..9 F1..F12 SPACE ENTER ESCAPE TAB BACKSPACE LSHIFT RSHIFT LCTRL RCTRL LALT RALT
+#       UP DOWN LEFT RIGHT MOUSE_LEFT MOUSE_RIGHT MOUSE_MIDDLE MOUSE_X1 MOUSE_X2 WHEEL_UP WHEEL_DOWN
+# Game actions come from the game's own control table (see INPUT_RE.md, section 4).
+
+# The mouse moves the IR pointer: aim, menu cursor, and camera turn at the screen edge.
+set pointer absolute
+set sensitivity 0.0025      # pointer units (-1..1 is the full screen) per mouse count, relative mode
+set walk_scale 0.5          # stick length while WALK is held
+
+MOUSE_LEFT   B              # fire weapon. Hold with the P.K.E. Meter out: goggles
+MOUSE_RIGHT  A              # second fire (Ranged Attack 2), boson dart, scan, interact, menu OK
+ENTER        A              # menu OK, "Press A to start"
+BACKSPACE    B              # menu cancel
+ESCAPE       1              # pause menu (the game binds pause to the 1 button)
+T            2              # Tobin's Spirit Guide (2 button)
+N            PLUS           # next pane, skip cinematic
+M            MINUS          # previous pane
+
+W            STICK_UP       # Nunchuk stick: move
+S            STICK_DOWN
+A            STICK_LEFT
+D            STICK_RIGHT
+LALT         WALK           # half stick while held
+
+SPACE        C              # camera lock. C + a direction: dodge
+C            C
+LSHIFT       Z              # deploy trap (raw Z)
+Z            Z
+F            TRAP_THROW     # hold: Z + Nunchuk tilt to 60 degrees. Release: throw
+R            NUNCHUK_SHAKE  # capture stream, slam while the beam is blue
+X            NUNCHUK_SHAKE
+MOUSE_MIDDLE SLAM_STICK     # whip the Wii Remote toward the mouse motion
+I            SLAM_UP        # whip the Wii Remote in one direction
+K            SLAM_DOWN
+J            SLAM_LEFT
+L            SLAM_RIGHT
+G            REMOTE_SHAKE
+V            POINTER_CENTER
+
+Q            WEAPON_PREV    # D-pad weapon cycle: Blast Stream, Slime Blower, Stasis, P.K.E. Meter
+E            WEAPON_NEXT
+WHEEL_UP     WEAPON_NEXT
+WHEEL_DOWN   WEAPON_PREV
+1            DPAD_DOWN      # Blast Stream
+2            DPAD_LEFT      # Slime Blower
+3            DPAD_RIGHT     # Stasis Stream / Shock Blast
+4            DPAD_UP        # P.K.E. Meter
+TAB          DPAD_UP
+UP           DPAD_UP
+DOWN         DPAD_DOWN
+LEFT         DPAD_LEFT
+RIGHT        DPAD_RIGHT
+
+# HOME is not bound: the Home Button Menu is a stub in this runtime.

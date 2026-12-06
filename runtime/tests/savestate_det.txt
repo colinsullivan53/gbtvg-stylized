@@ -1,0 +1,23 @@
+# savestate_det.txt: --deterministic --speed 2, GBWII_TEST_SAVESTATE=7150,7700. No input between save and load, so
+# the RAM hashes after the load must repeat the ones before it
+at 2300 press ENTER for 6
+at 2400 press ENTER for 6
+at 2500 press ENTER for 6
+at 2600 press ENTER for 6
+at 2700 press ENTER for 6
+at 2800 press ENTER for 6
+at 2900 press ENTER for 6
+at 3000 press ENTER for 6
+at 3300 mouse 190 190
+at 3400 press ENTER for 6
+at 3600 press N for 6
+at 3900 mouse 150 170
+at 4000 press ENTER for 6
+at 4300 press N for 6
+at 4600 press N for 6
+at 4900 mouse 150 330
+at 5000 press ENTER for 6
+at 5400 press ENTER for 6
+at 5800 press ENTER for 6
+at 7000 press W for 100
+at 7900 press W for 120

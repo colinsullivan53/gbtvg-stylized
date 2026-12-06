@@ -1,0 +1,5 @@
+# locker.txt: title, then look at the locker screen
+at 5400 press ENTER for 6
+at 5600 press ENTER for 6
+at 5800 press ENTER for 6
+at 6000 press ENTER for 6

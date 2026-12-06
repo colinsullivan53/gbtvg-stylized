@@ -1,0 +1,16 @@
+# title.txt: press A at the title screen, then walk the front end with A presses
+at 5300 dump
+at 5400 press ENTER for 6
+at 5600 press ENTER for 6
+at 5800 press ENTER for 6
+at 6000 press ENTER for 6
+at 6200 press ENTER for 6
+at 6400 press ENTER for 6
+at 6600 press ENTER for 6
+at 6800 press ENTER for 6
+at 7000 press ENTER for 6
+at 7200 press ENTER for 6
+at 7400 press ENTER for 6
+at 7600 press ENTER for 6
+at 7800 press ENTER for 6
+at 8000 press ENTER for 6
