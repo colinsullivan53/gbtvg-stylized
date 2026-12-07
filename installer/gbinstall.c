@@ -132,8 +132,13 @@ static int ensure_python(const wchar_t *dest, wchar_t *python)
         return 0;
     MultiByteToWideChar(CP_UTF8, 0, r.url, -1, wurl, 512);
     const wchar_t *base = wcsrchr(wurl, L'/') + 1;
-    path_join(zip, cache, base);
     char got[65] = "";
+    // The release zip carries the pinned files in packages\, so an install needs no internet.
+    wchar_t pkg[MAX_PATH];
+    path_join(pkg, g_kit, L"packages");
+    path_join(zip, pkg, base);
+    if (file_sha256(zip, got) || strcmp(got, r.sha))
+        path_join(zip, cache, base);
     if (file_sha256(zip, got) || strcmp(got, r.sha)) {
         post_text(WM_APP_STEP, L"Downloading Python");
         logw(L"downloading %ls", wurl);

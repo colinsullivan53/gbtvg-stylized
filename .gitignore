@@ -17,3 +17,6 @@ keys.bin
 # Run output
 saves/
 *.log
+
+# Release output
+dist/

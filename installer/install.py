@@ -108,7 +108,11 @@ def read_lock():
 def fetch(name, cache):
     t = read_lock()[name]
     os.makedirs(cache, exist_ok=True)
-    dst = os.path.join(cache, t['url'].rsplit('/', 1)[1])
+    base = t['url'].rsplit('/', 1)[1]
+    # The release zip carries the pinned files in packages/, so an install needs no internet.
+    dst = os.path.join(KIT, 'packages', base)
+    if not (os.path.exists(dst) and sha256(dst) == t['sha256']):
+        dst = os.path.join(cache, base)
     if not (os.path.exists(dst) and sha256(dst) == t['sha256']):
         say('downloading %s %s (%d MB)' % (name, t['version'], t['size'] >> 20))
         tmp = dst + '.part'
