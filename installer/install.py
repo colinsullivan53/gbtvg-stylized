@@ -13,6 +13,7 @@ import subprocess
 import sys
 import threading
 import time
+import tarfile
 import urllib.request
 import zipfile
 
@@ -128,6 +129,9 @@ def fetch(name, cache):
         say('unpacking ' + os.path.basename(dst))
         if dst.endswith('.zip'):
             zipfile.ZipFile(dst).extractall(out + '.part')
+        elif dst.endswith('.tar.gz'):
+            with tarfile.open(dst) as z:
+                z.extractall(out + '.part', filter='data')
         else:
             # 7-Zip self-extractor (w64devkit): -o names the folder, -y answers yes
             run([dst, '-o' + out + '.part', '-y'])
@@ -398,7 +402,7 @@ class Builder:
         exe = os.path.join(b, 'gbwii' + t.exe)
         if t.windows:
             cmd = t.cxx + ['-static', '-static-libstdc++', '-static-libgcc', '-o', exe] + lo + [lookup] + rtobj + imobj + \
-                [os.path.join(sdl, 'lib', 'libSDL3.dll.a'), '-lm', '-lopengl32', '-lgdi32', '-luser32', '-lwinmm',
+                [os.path.join(self.a.sdl, 'lib', 'libSDL3.dll.a'), '-lm', '-lopengl32', '-lgdi32', '-luser32', '-lwinmm',
                  '-lole32', '-pthread', '-Wl,--stack,536870912', '-Wl,-Map,' + os.path.join(b, 'gbwii.map')]
         else:
             cmd = t.cc + ['-o', exe] + lo + [lookup] + rtobj + imobj + ['-lstdc++', '-lm', '-lpthread', '-ldl']
@@ -471,7 +475,7 @@ def step_layout(a, t, game, exe, launcher):
         if os.path.exists(p):
             shutil.copy2(p, os.path.join(lic, d + '.txt'))
     if t.windows:
-        shutil.copy2(os.path.join(tp, 'SDL3', 'bin', 'SDL3.dll'), g)
+        shutil.copy2(os.path.join(a.sdl, 'bin', 'SDL3.dll'), g)
         if launcher:
             shutil.copy2(launcher, game)
         if a.toolchain:
@@ -492,6 +496,11 @@ def install(a):
     a.cache = a.cache or os.path.join(dest, 'downloads')
     if HOST_WIN and not a.toolchain and a.target == 'windows':
         a.toolchain = os.path.join(fetch('w64devkit', a.cache), 'w64devkit')
+    # SDL3.dll and its import library come from the official package. The headers are in the kit.
+    a.sdl = None
+    if a.target == 'windows':
+        v = read_lock()['sdl3']['version']
+        a.sdl = os.path.join(fetch('sdl3', a.cache), 'SDL3-' + v, 'x86_64-w64-mingw32')
     a.jobs = a.jobs or default_jobs()
     t = Tools(a)
     say('installer: kit %s, target %s, %d compile jobs' % (KIT, a.target, a.jobs))

@@ -21,7 +21,7 @@ Our goal is a base that people can change completely, from the renderer to the g
 - Your own disc image of the US game, ID RGQE70, revision 1. The installer reads ISO and WBFS.
 - Windows 10 (version 1803 or later) or Linux. On Linux you also need Python 3, gcc and g++.
 - About 4 GB of free disk space.
-- An internet connection during the install. On Windows, the installer downloads Python and a C compiler.
+- An internet connection during the install. On Windows, the installer downloads Python, a C compiler and SDL 3.
 - Optional: a key file for the Wii disc. Without one, the installer downloads wit to read the disc.
 
 ## Install

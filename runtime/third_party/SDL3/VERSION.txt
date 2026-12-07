@@ -1,0 +1,3 @@
+SDL 3.4.18, headers from the official SDL3-devel-3.4.18-mingw.tar.gz (x86_64-w64-mingw32 part).
+The installer downloads the same package for SDL3.dll and libSDL3.dll.a. See installer/tools.lock.
+zlib licence: LICENSE.txt.

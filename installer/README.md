@@ -37,6 +37,7 @@ The installer does not read RVZ. Use Dolphin to convert an RVZ file to ISO first
 | Python 3.12.10, embeddable package | 11 MB | always (Windows) |
 | w64devkit 2.11.0 (GCC 16.2) | 69 MB | always (Windows) |
 | wit 3.05a, Cygwin build | 15 MB | no key file |
+| SDL 3.4.18, mingw package | 5 MB | Windows build |
 
 The downloads go to `downloads\` in the install folder. For the licences, see `LICENSES.md`.
 

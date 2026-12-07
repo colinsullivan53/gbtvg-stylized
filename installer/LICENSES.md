@@ -7,6 +7,7 @@ The installer downloads these tools during the install. They are not in this rep
 | Python, embeddable package | 3.12.10 | runs `install.py`, the lifter and `extract_orig.py` | PSF-2.0 (GPL-compatible) |
 | w64devkit (x64) | 2.11.0 | GCC 16.2, binutils, mingw-w64 (MSVCRT, winpthreads) | Unlicense; GCC and binutils GPL-3.0; mingw-w64 runtime ZPL, MIT, BSD |
 | wit (Cygwin build) | 3.05a | extracts the disc when no key file is given | GPL-2.0; Cygwin DLLs LGPL-3.0 |
+| SDL 3, mingw package | 3.4.18 | `SDL3.dll` for gamepads in the Windows build | zlib |
 
 The game exe takes code from these sources:
 
