@@ -12,10 +12,10 @@ The lifted game code is made from your disc, on your PC. The installer contains 
 | runtime sources | Copies the runtime sources to `build\rt\`. Fills each `// BEGIN ORIG` block from the new lift. | `runtime/tools/extract_orig.py` |
 | compile | Compiles the runtime, Dear ImGui and the lifted files in parallel, then links them. | gcc |
 | launcher | Compiles `gblaunch.exe` (Windows only). | gcc, windres |
-| layout | Copies the exe, `SDL3.dll`, `input_bindings.txt`, `assets\prompts\`, `gblaunch.exe` and the licences to `gbwii\`. | |
+| layout | Copies `gblaunch.exe` and the licences to `gbwii\`. Copies the exe, `SDL3.dll`, `input_bindings.txt` and `assets\prompts\` to `gbwii\game\` (on Linux, to `gbwii\`). | |
 
 The installer does not do a completed step again. After a cancel or a failure, Retry starts at the step that stopped.
-If `input_bindings.txt` is already in `gbwii\`, the installer keeps it.
+If `input_bindings.txt` is already there, the installer keeps it.
 
 ## Disc and keys
 

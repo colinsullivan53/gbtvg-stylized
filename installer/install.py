@@ -453,12 +453,15 @@ def step_launcher(t, work):
 
 def step_layout(a, t, game, exe, launcher):
     step('layout')
-    shutil.copy2(exe, os.path.join(game, 'gbwii' + t.exe))
+    # gblaunch expects the game in game\ under its own folder, with extracted\ next to it.
+    g = os.path.join(game, 'game') if launcher else game
+    os.makedirs(g, exist_ok=True)
+    shutil.copy2(exe, os.path.join(g, 'gbwii' + t.exe))
     # The player's own key bindings stay on a reinstall.
-    if not os.path.exists(os.path.join(game, 'input_bindings.txt')):
-        shutil.copy2(os.path.join(RT, 'input_bindings.txt'), game)
+    if not os.path.exists(os.path.join(g, 'input_bindings.txt')):
+        shutil.copy2(os.path.join(RT, 'input_bindings.txt'), g)
     for s in ('km', 'xbox', 'ps', 'common'):
-        shutil.copytree(os.path.join(RT, 'assets', 'prompts', s, '160'), os.path.join(game, 'assets', 'prompts', s, '160'),
+        shutil.copytree(os.path.join(RT, 'assets', 'prompts', s, '160'), os.path.join(g, 'assets', 'prompts', s, '160'),
                         dirs_exist_ok=True)
     lic = os.path.join(game, 'licenses')
     os.makedirs(lic, exist_ok=True)
@@ -468,7 +471,7 @@ def step_layout(a, t, game, exe, launcher):
         if os.path.exists(p):
             shutil.copy2(p, os.path.join(lic, d + '.txt'))
     if t.windows:
-        shutil.copy2(os.path.join(tp, 'SDL3', 'bin', 'SDL3.dll'), game)
+        shutil.copy2(os.path.join(tp, 'SDL3', 'bin', 'SDL3.dll'), g)
         if launcher:
             shutil.copy2(launcher, game)
         if a.toolchain:
