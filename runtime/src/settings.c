@@ -9,7 +9,7 @@
 
 gbwii_settings settings = {
     .gfx_scale = 1, .vsync = 1, .camera_mode = CAM_PC, .camera_sens = 1.0f, .volume = 100,
-    .widescreen = 1, .ws_hud = 1, .fps_cap = 30, .msaa = 1, .ssaa = 1, .aniso = 1, .tex_filter = TEXF_GAME, .gamma = 1.0f,
+    .widescreen = 1, .ws_hud = 1, .fps_cap = 60, .menu_bars = MENU_BARS_BLACK, .msaa = 1, .ssaa = 1, .aniso = 1, .tex_filter = TEXF_GAME, .gamma = 1.0f,
     .post_aa = AA_OFF, .gpu_thread = 1, .det_gpu_thread = 1, .volume_music = 100, .volume_sfx = 100, .volume_dialogue = 100,
     .deadzone_left = 0.15f, .deadzone_right = 0.15f, .rumble = 100, .wiimote_ir = 1, .wiimote_ir_range = 1.6f, .coop_dev = { 0, 1, 2, 3 }, .hub_coop = 1, .coop_players = 2,
     .crash_report = 1, .net_max_players = 2, .slam_flick = 1, .slam_flick_speed = 3.0f,
