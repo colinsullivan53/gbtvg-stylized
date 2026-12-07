@@ -1,0 +1,4 @@
+// gblaunch.rc: app icon (made by mkicon.py) and the manifest
+// SPDX-License-Identifier: GPL-3.0-or-later
+1 ICON "gblaunch.ico"
+1 24 "gblaunch.manifest"
