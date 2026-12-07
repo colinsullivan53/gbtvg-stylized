@@ -11,7 +11,7 @@ The installer compiles the runtime with the lifted code. It runs on Linux and on
 |---|---|
 | `src/` | The runtime source |
 | `include/ppc_ctx.h` | The lifter context header. Loads and stores to hardware addresses go to `src/mmio.c`. |
-| `input_bindings.txt` | The default key and gamepad bindings. The PC settings screen (F10) writes this file. |
+| `input_bindings.txt` | The default key and gamepad bindings. The PC settings screen (F1) writes this file. |
 | `tools/extract_orig.py` | Fills the `// BEGIN ORIG` blocks from the lift. The installer runs it. |
 | `tools/mp_hashcmp.py`, `tools/hashgate.sh` | Compare the RAM hashes of two deterministic runs |
 | `tools/prof_report.py` | Profile report of a `GBWII_PROF` file, with function names |

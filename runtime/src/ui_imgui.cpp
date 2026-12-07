@@ -235,16 +235,17 @@ static void load_fonts(float k)
     font_k = k;
 }
 
-// Palette: charcoal base, proton orange as the one accent, slime green only for a good state.
-const ImVec4 ui_col_accent(0.95f, 0.49f, 0.13f, 1), ui_col_good(0.55f, 0.85f, 0.30f, 1), ui_col_warn(0.95f, 0.36f, 0.28f, 1),
-    ui_col_muted(0.60f, 0.62f, 0.66f, 1);
+// Palette: charcoal base and slime green as the accent, the same as gblaunch. Orange marks a middle state.
+const ImVec4 ui_col_accent(0.486f, 0.820f, 0.180f, 1), ui_col_accent_hi(0.588f, 0.910f, 0.290f, 1),
+    ui_col_on_accent(0.047f, 0.102f, 0.016f, 1), ui_col_good(0.55f, 0.85f, 0.30f, 1), ui_col_busy(0.95f, 0.48f, 0.17f, 1),
+    ui_col_warn(0.95f, 0.36f, 0.28f, 1), ui_col_muted(0.60f, 0.62f, 0.66f, 1);
 
 static void set_style(void)
 {
     ImGuiStyle &s = ImGui::GetStyle();
     ImGui::StyleColorsDark(&s);
     ImVec4 *c = s.Colors;
-    const ImVec4 acc = ui_col_accent, acc_hi(1.00f, 0.60f, 0.25f, 1), acc_lo(0.80f, 0.38f, 0.08f, 1);
+    const ImVec4 acc = ui_col_accent, acc_hi = ui_col_accent_hi, acc_lo(0.369f, 0.659f, 0.110f, 1);
     c[ImGuiCol_WindowBg] = ImVec4(0.075f, 0.078f, 0.088f, 0.99f);
     c[ImGuiCol_ChildBg] = ImVec4(0, 0, 0, 0);
     c[ImGuiCol_PopupBg] = ImVec4(0.10f, 0.105f, 0.12f, 0.99f);
@@ -389,7 +390,7 @@ static void pause_button(float W, float H)
     ImVec2 a(UI_BTN_X0 * W, UI_BTN_Y0 * H), b(UI_BTN_X1 * W, UI_BTN_Y1 * H);
     GLuint t = ui_button_hover && tex_btn_hi ? tex_btn_hi : tex_btn;
     if (t) dl->AddImage((ImTextureID)(intptr_t)t, a, b);
-    else dl->AddRectFilled(a, b, ui_button_hover ? IM_COL32(170, 75, 25, 255) : IM_COL32(115, 45, 15, 255), 6);
+    else dl->AddRectFilled(a, b, ui_button_hover ? IM_COL32(74, 138, 24, 255) : IM_COL32(46, 92, 14, 255), 6);
     text_center(dl, a, b, "PC Settings", (b.y - a.y) * 0.62f);
 }
 
@@ -659,8 +660,8 @@ static bool seg_button(const char *label, bool on, float w)
 {
     if (on) {
         ImGui::PushStyleColor(ImGuiCol_Button, col_accent);
-        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(1.00f, 0.60f, 0.25f, 1));
-        ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.08f, 0.06f, 0.04f, 1));
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ui_col_accent_hi);
+        ImGui::PushStyleColor(ImGuiCol_Text, ui_col_on_accent);
     }
     bool r = ImGui::Button(label, ImVec2(w, 0));
     if (on) ImGui::PopStyleColor(3);
@@ -1511,7 +1512,7 @@ static void settings_window(float W, float H, bool first)
     ImGui::TextColored(foot_desc ? ImGui::GetStyleColorVec4(ImGuiCol_Text) : col_muted, "%s", foot_desc ? foot_desc : def);
     float right = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x;
     if (ImGui::Button("Back", ImVec2(ImGui::GetFontSize() * 6, 0))) ui_close_request = 1;
-    static const char *const keys[3][2] = {{"Esc", "Back"}, {"LB / RB", "Tabs"}, {"F10", "Close"}};
+    static const char *const keys[3][2] = {{"Esc", "Back"}, {"LB / RB", "Tabs"}, {"F1", "Close"}};
     float gap = ImGui::GetFontSize() * 1.4f, w = 0;
     for (auto &k : keys) w += key_hint_w(k[0], k[1]) + gap;
     ImGui::SameLine(right - w + gap);

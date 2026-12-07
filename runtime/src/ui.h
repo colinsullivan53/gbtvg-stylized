@@ -55,7 +55,7 @@ extern int (*ui_win_monitors)(char (*names)[64], int max);   // monitor names, 1
 struct ImFont;
 struct ImVec4;
 extern ImFont *ui_font_body, *ui_font_head, *ui_font_bold, *ui_font_big, *ui_font_title;
-extern const ImVec4 ui_col_accent, ui_col_good, ui_col_warn, ui_col_muted;
+extern const ImVec4 ui_col_accent, ui_col_accent_hi, ui_col_on_accent, ui_col_good, ui_col_busy, ui_col_warn, ui_col_muted;
 void ui_title(const char *t, float px, unsigned col);   // a line in the game's menu font
 #endif
 #endif

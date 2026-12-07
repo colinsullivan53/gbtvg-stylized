@@ -25,7 +25,7 @@ static const char *state_text(int s)
 
 static ImU32 ping_col(int ms)
 {
-    return ImGui::GetColorU32(ms < 0 ? ui_col_muted : ms <= 100 ? ui_col_good : ms <= 180 ? ui_col_accent : ui_col_warn);
+    return ImGui::GetColorU32(ms < 0 ? ui_col_muted : ms <= 100 ? ui_col_good : ms <= 180 ? ui_col_busy : ui_col_warn);
 }
 
 // The session messages start in lower case; the lobby shows them as a sentence.
@@ -39,8 +39,8 @@ static bool big_button(const char *label, float w, bool accent)
 {
     if (accent) {
         ImGui::PushStyleColor(ImGuiCol_Button, ui_col_accent);
-        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(1.00f, 0.60f, 0.25f, 1));
-        ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.08f, 0.06f, 0.04f, 1));
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ui_col_accent_hi);
+        ImGui::PushStyleColor(ImGuiCol_Text, ui_col_on_accent);
     }
     ImGui::PushFont(ui_font_bold);
     ImVec2 fp = ImGui::GetStyle().FramePadding;

@@ -1,10 +1,10 @@
 # input_bindings.txt: host key or pad code -> Wii Remote + Nunchuk, read by gbwii at start (--bindings FILE to change).
-# The PC Settings screen (F10) rewrites this file when you change a key.
+# The PC Settings screen (F1) rewrites this file when you change a key.
 # Format: KEY TARGET, or "set NAME VALUE". A key can have more than one line. "#" starts a comment.
 # Keys: A..Z 0..9 F1..F12 SPACE ENTER ESCAPE TAB BACKSPACE LSHIFT RSHIFT LCTRL RCTRL LALT RALT
 #       UP DOWN LEFT RIGHT MOUSE_LEFT MOUSE_RIGHT MOUSE_MIDDLE MOUSE_X1 MOUSE_X2 WHEEL_UP WHEEL_DOWN
 #       GRAVE MINUS EQUALS LBRACKET RBRACKET SEMICOLON APOSTROPHE COMMA PERIOD SLASH BACKSLASH CAPSLOCK
-#       INSERT DELETE HOME END PGUP PGDN KP0..KP9. F8, F9, F10 and F12 are host keys and cannot be bound.
+#       INSERT DELETE HOME END PGUP PGDN KP0..KP9. F1, F8, F9 and F12 are host keys and cannot be bound.
 # Pad:  PAD_A PAD_B PAD_X PAD_Y (Xbox positions) PAD_BACK PAD_START PAD_LS PAD_RS PAD_LB PAD_RB PAD_LT PAD_RT
 #       PAD_UP PAD_DOWN PAD_LEFT PAD_RIGHT PAD_MISC1 PAD_RP1 PAD_LP1 PAD_RP2 PAD_LP2 PAD_TOUCHPAD
 #       PAD_LSTICK_UP/DOWN/LEFT/RIGHT PAD_RSTICK_UP/DOWN/LEFT/RIGHT. PAD_GUIDE opens the settings screen.

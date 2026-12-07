@@ -442,7 +442,7 @@ int input_action_key(int a, int s)
     return k;
 }
 
-int input_key_reserved(int k) { return k == IK_F8 || k == IK_F9 || k == IK_F10 || k == IK_F12 || k == IK_PAD_GUIDE; }
+int input_key_reserved(int k) { return k == IK_F1 || k == IK_F8 || k == IK_F9 || k == IK_F12 || k == IK_PAD_GUIDE; }
 
 void input_action_set(int a, int s, int key)
 {
@@ -979,7 +979,7 @@ void input_make_state(input_wii_state *w)
     // aim assist AUTO follows the pad
     if ((dev != INPUT_DEV_KM) != cam_pad) camera_set_gamepad(cam_pad = dev != INPUT_DEV_KM);
 
-    if (edge_key == IK_F10 || edge_pad == IK_PAD_GUIDE) {
+    if (edge_key == IK_F1 || edge_pad == IK_PAD_GUIDE) {
         if (ui_settings_open) open_settings(0);
         else input_request_settings();
     } else if (ui_settings_open && !ui_text_active) {

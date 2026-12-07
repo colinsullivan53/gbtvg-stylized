@@ -177,7 +177,7 @@ static LRESULT CALLBACK wndproc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
     case WM_GB_FULLSCREEN: set_fullscreen((int)wp); return 0;
     case WM_TIMER: {
         char t[64];
-        snprintf(t, sizeof t, "gbwii  %ld fps  (F10 settings, F12 frees the mouse)", InterlockedExchange(&frames, 0));
+        snprintf(t, sizeof t, "gbwii  %ld fps  (F1 settings, F12 frees the mouse)", InterlockedExchange(&frames, 0));
         SetWindowTextA(hwnd, t);
         return 0;
     }
