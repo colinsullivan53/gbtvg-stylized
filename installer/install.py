@@ -452,7 +452,8 @@ def step_launcher(t, work):
     if not os.path.exists(exe):
         L = os.path.join(KIT, 'launcher')
         res = os.path.join(work, 'gblaunch_res.o')
-        run(t.windres + ['-I' + L, '-O', 'coff', '-o', res, os.path.join(L, 'gblaunch.rc')], env=t.env)
+        # windres on Windows splits its preprocessor paths at spaces, so it runs in L with a relative name.
+        run(t.windres + ['-O', 'coff', '-o', res, 'gblaunch.rc'], cwd=L, env=t.env)
         run(t.cc + ['-O2', '-municode', '-mwindows', '-static', '-s', '-o', exe] +
             [os.path.join(L, f) for f in ('gblaunch.c', 'lskin.c', 'discid.c', 'lcore.c')] +
             [res, '-lcomdlg32', '-lshell32', '-lcomctl32', '-luxtheme', '-ldwmapi', '-lgdiplus'], env=t.env)
