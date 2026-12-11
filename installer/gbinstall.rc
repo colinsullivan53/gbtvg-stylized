@@ -1,0 +1,4 @@
+// gbinstall.rc: the launcher icon and the manifest
+// SPDX-License-Identifier: GPL-3.0-or-later
+1 ICON "gblaunch.ico"
+1 24 "gbinstall.manifest"

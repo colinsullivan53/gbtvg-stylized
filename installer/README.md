@@ -71,6 +71,6 @@ The installer uses `gcc` and `g++` from `PATH`. `--target windows` makes `gbwii.
 |---|---|
 | `install.py` | The steps above. It also has `fetch NAME --cache DIR` and `strip-orig DIR`. |
 | `gbdisc.c`, `wiicrypt.c`, `wiicrypt.h` | The disc reader: WBFS, ISO, AES-128-CBC, SHA-1 and SHA-256. `gbdisc selftest` tests the crypto. |
-| `gbinstall.c`, `build_gbinstall.sh` | The installer window. `build_gbinstall.sh` runs on Linux or WSL. Put `gbinstall.exe` in the top folder of the kit. |
+| `gbinstall.c`, `gbinstall.rc`, `gbinstall.manifest`, `build_gbinstall.sh` | The installer window. It uses the theme of the launcher (`launcher/lskin.c`). `build_gbinstall.sh` runs on Linux or WSL. Put `gbinstall.exe` in the top folder of the kit. |
 | `tools.lock` | The pinned tools. |
 | `release.sh VERSION` | Makes `dist/gbtvg-stylized-VERSION.zip`: the committed files of HEAD, `gbinstall.exe` and `packages/`. It runs on Linux or WSL. |
