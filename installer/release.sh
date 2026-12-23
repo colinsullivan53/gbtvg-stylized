@@ -13,8 +13,8 @@ mkdir -p "$PKG" "$S/packages"
 
 # The kit: the committed files of HEAD only, so stray local files never ship.
 git -C "$R" archive HEAD | tar -x -C "$S"
-OUT="$S" sh "$S/installer/build_gbinstall.sh" >/dev/null
-rm "$S/gbdisc.exe"
+OUT="$DIST/build-$1" sh "$S/installer/build_gbinstall.sh" >/dev/null
+cp "$DIST/build-$1/gbinstall.exe" "$S/"
 
 # The pinned downloads, checked against tools.lock.
 grep -v '^#' "$R/installer/tools.lock" | while read -r name ver url sha size; do
